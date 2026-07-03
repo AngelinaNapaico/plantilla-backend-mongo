@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-deployment
+  namespace: hackathon-namespace
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: student-app
+  template:
+    metadata:
+      labels:
+        app: student-app
+    spec:
+      containers:
+      - name: student-app-mongo
+        image: valencia123/prueba01-mongo-angelina-napaico:latest
+        ports:
+        - containerPort: 8090
+        # ¡AQUI ESTA LA MAGIA! Jalamos la variable PORT desde el Secret
+        env:
+        - name: PORT
+          valueFrom:
+            secretKeyRef:
+              name: student-secret
+              key: PORT

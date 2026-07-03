@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  backend-app:
+    build: .
+    container_name: student-app-mongo
+    environment:
+      - PORT=8090
+      # Aquí también colocas tu link real de Mongo Atlas cuando quieras probarlo con Docker Compose:
+      - MONGO_URI=mongodb+srv://angelinanapaico_db_user:ange12345678@cluster0.hiizd1a.mongodb.net/studentdb?retryWrites=true&w=majority
+    ports:
+      - "8090:8090"

@@ -1,0 +1,12 @@
+server:
+  port: ${PORT:8090}
+
+spring:
+  data:
+    mongodb:
+      # Pega aquí tu cadena real de MongoDB Cloud (Atlas) cambiando usuario, contraseña y nombre de base de datos:
+      uri: ${MONGO_URI:mongodb+srv://angelinanapaico_db_user:ange12345678@cluster0.hiizd1a.mongodb.net/studentdb?retryWrites=true&w=majority}
+
+logging:
+  level:
+    '[pe.edu.vallegrande]': INFO
